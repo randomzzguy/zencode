@@ -1,0 +1,69 @@
+<template>
+  <style>
+    @font-face { font-family: "Barlow Condensed"; font-weight: 800; src: url("assets/fonts/BarlowCondensed-800.woff2") format("woff2"); }
+    @font-face { font-family: "Barlow Condensed"; font-weight: 700; src: url("assets/fonts/BarlowCondensed-700.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #fffdf5; }
+    #ai-head { position: absolute; inset: 0; z-index: 5; }
+    #ai-head .mask { position: absolute; left: 60px; top: 166px; overflow: hidden; padding-top: 14px; }
+    #ai-title { font: 800 236px/0.9 "Barlow Condensed", sans-serif; letter-spacing: -0.018em; text-transform: uppercase; white-space: nowrap; color: #2d2627; }
+    #ai-labels { position: absolute; left: 62px; top: 410px; width: 960px; height: 58px; overflow: hidden; }
+    #ai-labels .lab { position: absolute; left: 0; top: 0; white-space: nowrap; font: 300 40px/58px "Outfit", sans-serif; color: #2d2627; }
+    #ai-labels .lab strong { font-weight: 600; }
+    #ai-title span { color: #e45258; }
+    #ai-stage { position: absolute; inset: 0; z-index: 3; }
+    #ai-track { position: absolute; left: 0; top: 520px; width: 1080px; height: 1400px; }
+    #ai-track .item { position: absolute; left: 0; width: 1080px; height: 1400px; }
+    #ai-track .card { position: absolute; left: 0; overflow: hidden; border-radius: 22px; background: #fff;
+      box-shadow: 0 34px 80px rgba(45, 38, 39, 0.42), 0 0 0 2px rgba(45, 38, 39, 0.14); }
+    #ai-track .card img { display: block; max-width: none; position: absolute; left: 0; top: 0; }
+    #ai-wipe { position: absolute; inset: 0; z-index: 20; }
+    #ai-wipefill { position: absolute; inset: 0; background-color: #2d2627; background-image: linear-gradient(rgba(255,253,245,0.05) 2px, transparent 2px), linear-gradient(90deg, rgba(255,253,245,0.05) 2px, transparent 2px); background-size: 108px 108px; }
+  </style>
+  <div id="root" data-composition-id="ai" data-width="1080" data-height="1920">
+    <div id="ai-head" class="clip" data-start="0" data-duration="6.5625" data-track-index="2">
+      <div class="mask"><div id="ai-title">USEFUL <span>AI</span></div></div>
+      <div id="ai-labels">
+        <div id="ai-lab1" class="lab"><strong>Musaed</strong> · Bilingual AI application</div>
+        <div id="ai-lab2" class="lab"><strong>Qlynk</strong> · Your knowledge. Your AI agent.</div>
+        <div id="ai-lab3" class="lab"><strong>Ancora AI</strong> · Governed AI agents</div>
+      </div>
+    </div>
+    <div id="ai-stage" class="clip" data-start="0" data-duration="6.5625" data-track-index="1" data-layout-allow-overflow>
+      <div id="ai-track">
+        <div class="item" style="top:0px">
+          <div id="ai-main1" class="card" style="top:0;width:2028px;height:1000px"><img src="assets/screens/musaed-01.webp" alt="" style="width:2028px;height:1000px" /><img id="ai-over1" src="assets/screens/musaed-02.webp" alt="" style="width:2028px;height:1000px" /></div>
+        </div>
+        <div class="item" style="top:2000px">
+          <div id="ai-main2" class="card" style="top:0;width:1500px;height:1000px"><img src="assets/screens/qlynk-cover-v4.webp" alt="" style="width:1500px;height:1000px" /></div>
+        </div>
+        <div class="item" style="top:4000px">
+          <div id="ai-main3" class="card" style="top:0;width:2025px;height:1000px"><img src="assets/screens/ancora-ai-01.webp" alt="" style="width:2025px;height:1000px" /></div>
+        </div>
+      </div>
+    </div>
+    <div id="ai-wipe" class="clip" data-start="6.12" data-duration="0.44" data-track-index="9" data-layout-allow-occlusion data-layout-ignore>
+      <div id="ai-wipefill"></div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#ai-title", { opacity: 0, filter: "blur(14px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3, ease: "power2.out" }, 0.05);
+      tl.fromTo("#ai-lab1", { yPercent: 110 }, { yPercent: 0, duration: 0.4, ease: "expo.out" }, 0.37);
+      tl.fromTo("#ai-lab1", { yPercent: 0 }, { yPercent: -110, duration: 0.2, ease: "power3.in", immediateRender: false }, 1.98);
+      tl.fromTo("#ai-lab2", { yPercent: 110 }, { yPercent: 0, duration: 0.4, ease: "expo.out" }, 2.42);
+      tl.fromTo("#ai-lab2", { yPercent: 0 }, { yPercent: -110, duration: 0.2, ease: "power3.in", immediateRender: false }, 4.03);
+      tl.fromTo("#ai-lab3", { yPercent: 110 }, { yPercent: 0, duration: 0.4, ease: "expo.out" }, 4.47);
+      // the first system rises in; each next one pushes the last out of frame
+      tl.fromTo("#ai-track", { y: 1500 }, { y: 0, duration: 0.8, ease: "expo.out" }, 0.1);
+      tl.fromTo("#ai-track", { y: 0 }, { y: -2000, duration: 0.55, ease: "power3.inOut", immediateRender: false }, 2.00);
+      tl.fromTo("#ai-track", { y: -2000 }, { y: -4000, duration: 0.55, ease: "power3.inOut", immediateRender: false }, 4.05);
+      tl.fromTo("#ai-main1", { x: 40 }, { x: -420, duration: 2.55, ease: "sine.inOut" }, 0.00);
+      tl.fromTo("#ai-over1", { clipPath: "inset(0% 0% 0% 100%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.7, ease: "power2.inOut" }, 1.10);
+      tl.fromTo("#ai-main2", { x: 40 }, { x: -460, duration: 2.55, ease: "sine.inOut" }, 2.05);
+      tl.fromTo("#ai-main3", { x: -520 }, { x: -945, duration: 2.55, ease: "sine.inOut" }, 4.10);
+      tl.fromTo("#ai-wipefill", { yPercent: 100 }, { yPercent: 0, duration: 0.42, ease: "power2.inOut" }, 6.12);
+      window.__timelines["ai"] = tl;
+    })();
+  </script>
+</template>

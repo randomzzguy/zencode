@@ -1,0 +1,74 @@
+<template>
+  <style>
+    @font-face { font-family: "Barlow Condensed"; font-weight: 800; src: url("assets/fonts/BarlowCondensed-800.woff2") format("woff2"); }
+    @font-face { font-family: "Barlow Condensed"; font-weight: 700; src: url("assets/fonts/BarlowCondensed-700.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; overflow: hidden; background-color: #2d2627; background-image: linear-gradient(rgba(255,253,245,0.05) 2px, transparent 2px), linear-gradient(90deg, rgba(255,253,245,0.05) 2px, transparent 2px); background-size: 108px 108px; }
+    #soft-head { position: absolute; inset: 0; z-index: 5; }
+    #soft-head .mask { position: absolute; left: 60px; top: 166px; overflow: hidden; padding-top: 14px; }
+    #soft-title { font: 800 236px/0.9 "Barlow Condensed", sans-serif; letter-spacing: -0.018em; text-transform: uppercase; white-space: nowrap; color: #fffdf5; }
+    #soft-labels { position: absolute; left: 62px; top: 410px; width: 960px; height: 58px; overflow: hidden; }
+    #soft-labels .lab { position: absolute; left: 0; top: 0; white-space: nowrap; font: 300 40px/58px "Outfit", sans-serif; color: #fffdf5; }
+    #soft-labels .lab strong { font-weight: 600; }
+    #soft-title span { color: #e45258; }
+    #soft-stage { position: absolute; inset: 0; z-index: 3; }
+    #soft-track { position: absolute; left: 0; top: 520px; width: 1080px; height: 1400px; }
+    #soft-track .item { position: absolute; left: 0; width: 1080px; height: 1400px; }
+    #soft-track .card { position: absolute; left: 0; overflow: hidden; border-radius: 22px; background: #fff;
+      box-shadow: 0 34px 80px rgba(45, 38, 39, 0.42), 0 0 0 2px rgba(45, 38, 39, 0.14); }
+    #soft-track .card img { display: block; max-width: none; position: absolute; left: 0; top: 0; }
+    #soft-wipe { position: absolute; inset: 0; z-index: 20; }
+    #soft-wipefill { position: absolute; inset: 0; background: #fffdf5; }
+  </style>
+  <div id="root" data-composition-id="soft" data-width="1080" data-height="1920">
+    <div id="soft-head" class="clip" data-start="0" data-duration="7.5" data-track-index="2">
+      <div class="mask"><div id="soft-title">SOFT<span>WARE</span></div></div>
+      <div id="soft-labels">
+        <div id="soft-lab1" class="lab"><strong>PCMS</strong> · Operations suite</div>
+        <div id="soft-lab2" class="lab"><strong>Ancora AI</strong> · Offshore intelligence platform</div>
+        <div id="soft-lab3" class="lab"><strong>TapRepute</strong> · Customer feedback prototype</div>
+      </div>
+    </div>
+    <div id="soft-stage" class="clip" data-start="0" data-duration="7.5" data-track-index="1" data-layout-allow-overflow>
+      <div id="soft-track">
+        <div class="item" style="top:0px">
+          <div id="soft-main1" class="card" style="top:0;width:1527px;height:820px"><img src="assets/screens/pcms-01.webp" alt="" style="width:1527px;height:820px" /></div>
+          <div id="soft-sub1" class="card" style="top:860px;width:784px;height:420px"><img src="assets/screens/pcms-02.webp" alt="" style="width:784px;height:420px" /></div>
+        </div>
+        <div class="item" style="top:2000px">
+          <div id="soft-main2" class="card" style="top:0;width:1661px;height:820px"><img src="assets/screens/ancora-ai-02.webp" alt="" style="width:1661px;height:820px" /></div>
+          <div id="soft-sub2" class="card" style="top:860px;width:850px;height:420px"><img src="assets/screens/ancora-ai-03.webp" alt="" style="width:850px;height:420px" /></div>
+        </div>
+        <div class="item" style="top:4000px">
+          <div id="soft-main3" class="card" style="top:0;width:1661px;height:820px"><img src="assets/screens/taprepute-01.webp" alt="" style="width:1661px;height:820px" /></div>
+          <div id="soft-sub3" class="card" style="top:860px;width:850px;height:420px"><img src="assets/screens/taprepute-03.webp" alt="" style="width:850px;height:420px" /></div>
+        </div>
+      </div>
+    </div>
+    <div id="soft-wipe" class="clip" data-start="7.06" data-duration="0.44" data-track-index="9" data-layout-allow-occlusion data-layout-ignore>
+      <div id="soft-wipefill"></div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#soft-title", { yPercent: 112 }, { yPercent: 0, duration: 0.5, ease: "expo.out" }, 0.02);
+      tl.fromTo("#soft-lab1", { yPercent: 110 }, { yPercent: 0, duration: 0.4, ease: "expo.out" }, 0.37);
+      tl.fromTo("#soft-lab1", { yPercent: 0 }, { yPercent: -110, duration: 0.2, ease: "power3.in", immediateRender: false }, 2.13);
+      tl.fromTo("#soft-lab2", { yPercent: 110 }, { yPercent: 0, duration: 0.4, ease: "expo.out" }, 2.57);
+      tl.fromTo("#soft-lab2", { yPercent: 0 }, { yPercent: -110, duration: 0.2, ease: "power3.in", immediateRender: false }, 4.33);
+      tl.fromTo("#soft-lab3", { yPercent: 110 }, { yPercent: 0, duration: 0.4, ease: "expo.out" }, 4.77);
+      // the first system rises in; each next one pushes the last out of frame
+      tl.fromTo("#soft-track", { y: 1500 }, { y: 0, duration: 0.8, ease: "expo.out" }, 0.1);
+      tl.fromTo("#soft-track", { y: 0 }, { y: -2000, duration: 0.55, ease: "power3.inOut", immediateRender: false }, 2.15);
+      tl.fromTo("#soft-track", { y: -2000 }, { y: -4000, duration: 0.55, ease: "power3.inOut", immediateRender: false }, 4.35);
+      tl.fromTo("#soft-main1", { x: 40 }, { x: -487, duration: 2.70, ease: "sine.inOut" }, 0.00);
+      tl.fromTo("#soft-sub1", { x: 256 }, { x: 40, duration: 2.70, ease: "sine.inOut" }, 0.00);
+      tl.fromTo("#soft-main2", { x: 40 }, { x: -621, duration: 2.70, ease: "sine.inOut" }, 2.20);
+      tl.fromTo("#soft-sub2", { x: 190 }, { x: 40, duration: 2.70, ease: "sine.inOut" }, 2.20);
+      tl.fromTo("#soft-main3", { x: 40 }, { x: -621, duration: 2.70, ease: "sine.inOut" }, 4.40);
+      tl.fromTo("#soft-sub3", { x: 190 }, { x: 40, duration: 2.70, ease: "sine.inOut" }, 4.40);
+      tl.fromTo("#soft-wipefill", { xPercent: 100 }, { xPercent: 0, duration: 0.42, ease: "power2.inOut" }, 7.06);
+      window.__timelines["soft"] = tl;
+    })();
+  </script>
+</template>

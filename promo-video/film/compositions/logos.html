@@ -1,0 +1,77 @@
+<template>
+  <style>
+    @font-face { font-family: "Barlow Condensed"; font-weight: 800; src: url("assets/fonts/BarlowCondensed-800.woff2") format("woff2"); }
+    @font-face { font-family: "Barlow Condensed"; font-weight: 700; src: url("assets/fonts/BarlowCondensed-700.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; overflow: hidden; background-color: #2d2627; background-image: linear-gradient(rgba(255,253,245,0.05) 2px, transparent 2px), linear-gradient(90deg, rgba(255,253,245,0.05) 2px, transparent 2px); background-size: 108px 108px; }
+    #logos-title, #logos-grid { position: absolute; inset: 0; }
+    #logos-title .mask { overflow: hidden; padding-top: 14px; position: absolute; left: 60px; }
+    #logos-title .line { font: 800 236px/0.9 "Barlow Condensed", sans-serif; letter-spacing: -0.018em; text-transform: uppercase; white-space: nowrap; color: #fffdf5; }
+    #logos-title #logos-l2 { color: #e45258; }
+    #logos-grid .row { position: absolute; left: 0; width: 1860px; height: 200px; }
+    #logos-grid .cell { position: absolute; top: 0; width: 310px; height: 200px; display: flex; align-items: center; justify-content: center; }
+    #logos-grid img { display: block; max-width: 262px; max-height: 158px; }
+    #logos-wipe { position: absolute; inset: 0; z-index: 20; }
+    #logos-wipefill { position: absolute; inset: 0; background: #fffdf5; }
+  </style>
+  <div id="root" data-composition-id="logos" data-width="1080" data-height="1920">
+    <div id="logos-title" class="clip" data-start="0" data-duration="2.8125" data-track-index="1">
+      <div class="mask" style="top: 166px"><div id="logos-l1" class="line">IN GOOD</div></div>
+      <div class="mask" style="top: 378px"><div id="logos-l2" class="line">COMPANY.</div></div>
+    </div>
+    <div id="logos-grid" class="clip" data-start="0" data-duration="2.8125" data-track-index="2" data-layout-allow-overflow>
+      <div id="logos-row1" class="row" style="top:680px">
+        <div class="cell" style="left:0px"><img class="lg" src="assets/logos/phyziolab.webp" alt="phyziolab" /></div>
+        <div class="cell" style="left:310px"><img class="lg" src="assets/logos/pilot-consultations-marine-services.webp" alt="pilot consultations marine services" /></div>
+        <div class="cell" style="left:620px"><img class="lg" src="assets/logos/eissya-physio.webp" alt="eissya physio" /></div>
+        <div class="cell" style="left:930px"><img class="lg" src="assets/logos/hi-tech-waste-management.webp" alt="hi tech waste management" /></div>
+        <div class="cell" style="left:1240px"><img class="lg" src="assets/logos/ancora-ai.webp" alt="ancora ai" /></div>
+        <div class="cell" style="left:1550px"><img class="lg" src="assets/logos/musaed-ai-agent.webp" alt="musaed ai agent" /></div>
+      </div>
+      <div id="logos-row2" class="row" style="top:902px">
+        <div class="cell" style="left:0px"><img class="lg" src="assets/logos/dinkframe.webp" alt="dinkframe" /></div>
+        <div class="cell" style="left:310px"><img class="lg" src="assets/logos/the-resthouse-perhentian.webp" alt="the resthouse perhentian" /></div>
+        <div class="cell" style="left:620px"><img class="lg" src="assets/logos/author-ranya-ibrahim.webp" alt="author ranya ibrahim" /></div>
+        <div class="cell" style="left:930px"><img class="lg" src="assets/logos/qlynk.webp" alt="qlynk" /></div>
+        <div class="cell" style="left:1240px"><img class="lg" src="assets/logos/dry-skateboards.webp" alt="dry skateboards" /></div>
+        <div class="cell" style="left:1550px"><img class="lg" src="assets/logos/taprepute.webp" alt="taprepute" /></div>
+      </div>
+      <div id="logos-row3" class="row" style="top:1124px">
+        <div class="cell" style="left:0px"><img class="lg" src="assets/logos/ministry-of-pickleball.webp" alt="ministry of pickleball" /></div>
+        <div class="cell" style="left:310px"><img class="lg" src="assets/logos/dinkit.webp" alt="dinkit" /></div>
+        <div class="cell" style="left:620px"><img class="lg" src="assets/logos/al-mutawa-marine-works.webp" alt="al mutawa marine works" /></div>
+        <div class="cell" style="left:930px"><img class="lg" src="assets/logos/aegis.webp" alt="aegis" /></div>
+        <div class="cell" style="left:1240px"><img class="lg" src="assets/logos/kelab-belia-progresif.webp" alt="kelab belia progresif" /></div>
+        <div class="cell" style="left:1550px"><img class="lg" src="assets/logos/corpolgia.webp" alt="corpolgia" /></div>
+      </div>
+      <div id="logos-row4" class="row" style="top:1346px">
+        <div class="cell" style="left:0px"><img class="lg" src="assets/logos/zshield.webp" alt="zshield" /></div>
+        <div class="cell" style="left:310px"><img class="lg" src="assets/logos/pixel-pounders.webp" alt="pixel pounders" /></div>
+        <div class="cell" style="left:620px"><img class="lg" src="assets/logos/dbyn.webp" alt="dbyn" /></div>
+        <div class="cell" style="left:930px"><img class="lg" src="assets/logos/zeyad-design.webp" alt="zeyad design" /></div>
+        <div class="cell" style="left:1240px"><img class="lg" src="assets/logos/phyziolab.webp" alt="phyziolab" /></div>
+        <div class="cell" style="left:1550px"><img class="lg" src="assets/logos/eissya-physio.webp" alt="eissya physio" /></div>
+      </div>
+    </div>
+    <div id="logos-wipe" class="clip" data-start="2.37" data-duration="0.44" data-track-index="9" data-layout-allow-occlusion data-layout-ignore>
+      <div id="logos-wipefill"></div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(["#logos-l1", "#logos-l2"], { yPercent: 112 }, { yPercent: 0, duration: 0.5, ease: "expo.out", stagger: 0.09 }, 0.03);
+      // rows drift in opposite directions while the stickers are slapped on
+      tl.fromTo("#logos-row1", { x: -80 }, { x: -340, duration: 2.8125, ease: "none" }, 0);
+      tl.fromTo("#logos-row2", { x: -640 }, { x: -380, duration: 2.8125, ease: "none" }, 0);
+      tl.fromTo("#logos-row3", { x: -80 }, { x: -340, duration: 2.8125, ease: "none" }, 0);
+      tl.fromTo("#logos-row4", { x: -640 }, { x: -380, duration: 2.8125, ease: "none" }, 0);
+      const tilt = [-4,3,-2,2,-3,4];
+      gsap.utils.toArray("#logos-grid .lg").forEach((el, i) => {
+        const col = i % 6, row = Math.floor(i / 6);
+        tl.fromTo(el, { scale: 1.6, opacity: 0, rotation: tilt[col] * 3 }, { scale: 1, opacity: 1, rotation: tilt[(col + row) % 6], duration: 0.3, ease: "back.out(1.6)" }, 0.3 + col * 0.07 + row * 0.11);
+      });
+      tl.fromTo("#logos-wipefill", { xPercent: -100 }, { xPercent: 0, duration: 0.42, ease: "power2.inOut" }, 2.37);
+      window.__timelines["logos"] = tl;
+    })();
+  </script>
+</template>

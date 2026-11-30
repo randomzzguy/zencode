@@ -1,0 +1,74 @@
+<template>
+  <style>
+    @font-face { font-family: "Barlow Condensed"; font-weight: 800; src: url("assets/fonts/BarlowCondensed-800.woff2") format("woff2"); }
+    @font-face { font-family: "Barlow Condensed"; font-weight: 700; src: url("assets/fonts/BarlowCondensed-700.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #e45258; }
+    #web-head { position: absolute; inset: 0; z-index: 5; }
+    #web-head .mask { position: absolute; left: 60px; top: 166px; overflow: hidden; padding-top: 14px; }
+    #web-title { font: 800 236px/0.9 "Barlow Condensed", sans-serif; letter-spacing: -0.018em; text-transform: uppercase; white-space: nowrap; color: #fffdf5; }
+    #web-labels { position: absolute; left: 62px; top: 410px; width: 960px; height: 58px; overflow: hidden; }
+    #web-labels .lab { position: absolute; left: 0; top: 0; white-space: nowrap; font: 300 40px/58px "Outfit", sans-serif; color: #fffdf5; }
+    #web-labels .lab strong { font-weight: 600; }
+    #web-stage { position: absolute; inset: 0; z-index: 3; }
+    #web-phone { position: absolute; left: 222px; top: 520px; width: 636px; height: 1326px; border-radius: 88px; background: #171213;
+      box-shadow: 0 50px 110px rgba(45, 38, 39, 0.5), inset 0 0 0 3px rgba(255, 253, 245, 0.14); }
+    #web-screen { position: absolute; left: 18px; top: 18px; width: 600px; height: 1290px; border-radius: 70px; overflow: hidden; background: #fff; }
+    #web-track { position: absolute; left: 0; top: 0; width: 2400px; height: 1290px; }
+    #web-track .site { position: absolute; top: 0; width: 600px; height: 1290px; overflow: hidden; }
+    #web-track .site img { display: block; width: 600px; max-width: none; }
+    #web-island { position: absolute; left: 50%; top: 34px; width: 150px; height: 40px; margin-left: -75px; border-radius: 20px; background: #171213; }
+    #web-wipe { position: absolute; inset: 0; z-index: 20; }
+    #web-wipefill { position: absolute; inset: 0; background-color: #2d2627; background-image: linear-gradient(rgba(255,253,245,0.05) 2px, transparent 2px), linear-gradient(90deg, rgba(255,253,245,0.05) 2px, transparent 2px); background-size: 108px 108px; }
+  </style>
+  <div id="root" data-composition-id="web" data-width="1080" data-height="1920">
+    <div id="web-head" class="clip" data-start="0" data-duration="7.5" data-track-index="2">
+      <div class="mask"><div id="web-title">WEBSITES</div></div>
+      <div id="web-labels">
+        <div id="web-lab1" class="lab"><strong>Phyziolab</strong> · Business website</div>
+        <div id="web-lab2" class="lab"><strong>Eissya Physio</strong> · Website &amp; practice portal</div>
+        <div id="web-lab3" class="lab"><strong>The Resthouse</strong> · Brand website</div>
+        <div id="web-lab4" class="lab"><strong>Ranya Ibrahim Ahmed</strong> · Author &amp; commerce website</div>
+      </div>
+    </div>
+    <div id="web-stage" class="clip" data-start="0" data-duration="7.5" data-track-index="1" data-layout-allow-overflow>
+      <div id="web-phone">
+        <div id="web-screen">
+          <div id="web-track">
+            <div class="site" style="left:0px"><img id="web-site1" src="assets/sites/phyziolab.jpg" alt="Phyziolab live site" /></div>
+            <div class="site" style="left:600px"><img id="web-site2" src="assets/sites/eissya.jpg" alt="Eissya Physio live site" /></div>
+            <div class="site" style="left:1200px"><img id="web-site3" src="assets/sites/resthouse.jpg" alt="The Resthouse live site" /></div>
+            <div class="site" style="left:1800px"><img id="web-site4" src="assets/sites/ranya.jpg" alt="Ranya Ibrahim Ahmed live site" /></div>
+          </div>
+          <div id="web-island"></div>
+        </div>
+      </div>
+    </div>
+    <div id="web-wipe" class="clip" data-start="7.06" data-duration="0.44" data-track-index="9" data-layout-allow-occlusion data-layout-ignore>
+      <div id="web-wipefill"></div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#web-title", { yPercent: 112 }, { yPercent: 0, duration: 0.5, ease: "expo.out" }, 0.02);
+      tl.fromTo("#web-phone", { y: 1500 }, { y: 0, duration: 0.85, ease: "expo.out" }, 0.08);
+      tl.fromTo("#web-lab1", { yPercent: 110 }, { yPercent: 0, duration: 0.4, ease: "expo.out" }, 0.37);
+      tl.fromTo("#web-lab1", { yPercent: 0 }, { yPercent: -110, duration: 0.2, ease: "power3.in", immediateRender: false }, 1.68);
+      tl.fromTo("#web-lab2", { yPercent: 110 }, { yPercent: 0, duration: 0.4, ease: "expo.out" }, 2.12);
+      tl.fromTo("#web-lab2", { yPercent: 0 }, { yPercent: -110, duration: 0.2, ease: "power3.in", immediateRender: false }, 3.43);
+      tl.fromTo("#web-lab3", { yPercent: 110 }, { yPercent: 0, duration: 0.4, ease: "expo.out" }, 3.87);
+      tl.fromTo("#web-lab3", { yPercent: 0 }, { yPercent: -110, duration: 0.2, ease: "power3.in", immediateRender: false }, 5.18);
+      tl.fromTo("#web-lab4", { yPercent: 110 }, { yPercent: 0, duration: 0.4, ease: "expo.out" }, 5.62);
+      // each live site is scrolled, then the next one is swiped in
+      tl.fromTo("#web-site1", { y: 0 }, { y: -1250, duration: 2.05, ease: "power2.inOut" }, 0.30);
+      tl.fromTo("#web-site2", { y: 0 }, { y: -1150, duration: 2.05, ease: "power2.inOut" }, 2.05);
+      tl.fromTo("#web-site3", { y: 0 }, { y: -1500, duration: 2.05, ease: "power2.inOut" }, 3.80);
+      tl.fromTo("#web-site4", { y: 0 }, { y: -1300, duration: 2.05, ease: "power2.inOut" }, 5.55);
+      tl.fromTo("#web-track", { x: 0 }, { x: -600, duration: 0.45, ease: "power3.inOut", immediateRender: false }, 1.78);
+      tl.fromTo("#web-track", { x: -600 }, { x: -1200, duration: 0.45, ease: "power3.inOut", immediateRender: false }, 3.53);
+      tl.fromTo("#web-track", { x: -1200 }, { x: -1800, duration: 0.45, ease: "power3.inOut", immediateRender: false }, 5.28);
+      tl.fromTo("#web-wipefill", { yPercent: 100 }, { yPercent: 0, duration: 0.42, ease: "power2.inOut" }, 7.06);
+      window.__timelines["web"] = tl;
+    })();
+  </script>
+</template>
