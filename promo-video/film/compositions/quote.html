@@ -1,0 +1,44 @@
+<template>
+  <style>
+    @font-face { font-family: "Barlow Condensed"; font-weight: 800; src: url("assets/fonts/BarlowCondensed-800.woff2") format("woff2"); }
+    @font-face { font-family: "Barlow Condensed"; font-weight: 700; src: url("assets/fonts/BarlowCondensed-700.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #fffdf5; }
+    #quote-text { position: absolute; left: 60px; top: 230px; width: 940px; font: 700 116px/0.98 "Barlow Condensed", sans-serif; letter-spacing: -0.012em; text-transform: uppercase; color: #2d2627; }
+    #quote-text .w { display: inline-block; }
+    #quote-by { position: absolute; left: 60px; top: 1060px; width: 940px; height: 200px; }
+    #quote-rule { position: absolute; left: 0; top: 0; width: 940px; height: 4px; background: #2d2627; transform-origin: left center; }
+    #quote-logo { position: absolute; left: 0; top: 44px; width: 140px; height: 140px; object-fit: contain; }
+    #quote-name { position: absolute; left: 176px; top: 56px; white-space: nowrap; font: 600 46px/1.15 "Outfit", sans-serif; color: #2d2627; }
+    #quote-role { position: absolute; left: 176px; top: 118px; white-space: nowrap; font: 300 32px/1.25 "Outfit", sans-serif; color: #2d2627; }
+    #quote-wipe { position: absolute; inset: 0; z-index: 20; }
+    #quote-wipefill { position: absolute; inset: 0; background-color: #2d2627; background-image: linear-gradient(rgba(255,253,245,0.05) 2px, transparent 2px), linear-gradient(90deg, rgba(255,253,245,0.05) 2px, transparent 2px); background-size: 108px 108px; }
+  </style>
+  <div id="root" data-composition-id="quote" data-width="1080" data-height="1920">
+    <div id="quote-text" class="clip" data-start="0" data-duration="5.625" data-track-index="1">
+      <span class="w">“I</span> <span class="w">kept</span> <span class="w">asking</span> <span class="w">for</span> <span class="w">new</span> <span class="w">features,</span> <span class="w">often</span> <span class="w">unsure</span> <span class="w">whether</span> <span class="w">they</span> <span class="w">were</span> <span class="w">even</span> <span class="w">possible,</span> <span class="w">and</span> <span class="w">they</span>
+      <span class="w hit">consistently</span> <span class="w hit">delivered.”</span>
+    </div>
+    <div id="quote-by" class="clip" data-start="1.9" data-duration="3.725" data-track-index="2">
+      <div id="quote-rule"></div>
+      <img id="quote-logo" src="assets/logos/pilot-consultations-marine-services.webp" alt="PCMS" />
+      <div id="quote-name">Eng. Sherif Abdallaa</div>
+      <div id="quote-role">Owner, Pilot Consultations &amp; Marine Services</div>
+    </div>
+    <div id="quote-wipe" class="clip" data-start="5.18" data-duration="0.44" data-track-index="9" data-layout-allow-occlusion data-layout-ignore>
+      <div id="quote-wipefill"></div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      // words go from faint to ink, in reading order; nothing moves
+      tl.fromTo("#quote-text .w", { opacity: 0.16 }, { opacity: 1, duration: 0.14, ease: "none", stagger: 0.095 }, 0.1);
+      tl.fromTo("#quote-text .hit", { color: "#2d2627" }, { color: "#e45258", duration: 0.2, ease: "power2.out", stagger: 0.095, immediateRender: false }, 1.62);
+      tl.fromTo("#quote-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "expo.out" }, 1.9);
+      tl.fromTo("#quote-logo", { scale: 1.4, opacity: 0, rotation: -12 }, { scale: 1, opacity: 1, rotation: -4, duration: 0.3, ease: "back.out(1.6)" }, 2.05);
+      tl.fromTo(["#quote-name", "#quote-role"], { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out", stagger: 0.1 }, 2.15);
+      tl.fromTo("#quote-wipefill", { yPercent: 100 }, { yPercent: 0, duration: 0.42, ease: "power2.inOut" }, 5.18);
+      window.__timelines["quote"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,38 @@
+<template>
+  <style>
+    @font-face { font-family: "Barlow Condensed"; font-weight: 800; src: url("assets/fonts/BarlowCondensed-800.woff2") format("woff2"); }
+    @font-face { font-family: "Barlow Condensed"; font-weight: 700; src: url("assets/fonts/BarlowCondensed-700.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; overflow: hidden; background-color: #2d2627; background-image: linear-gradient(rgba(255,253,245,0.05) 2px, transparent 2px), linear-gradient(90deg, rgba(255,253,245,0.05) 2px, transparent 2px); background-size: 108px 108px; }
+    #hook-flood { position: absolute; inset: 0; z-index: 1; }
+    #hook-fill { position: absolute; inset: 0; background: #e45258; }
+    #hook-claim { position: absolute; inset: 0; z-index: 2; }
+    #hook-claim .stack { position: absolute; left: 60px; top: 300px; }
+    #hook-claim .mask { overflow: hidden; padding-top: 14px; }
+    #hook-claim .line { font: 800 268px/0.88 "Barlow Condensed", sans-serif; letter-spacing: -0.018em; text-transform: uppercase; white-space: nowrap; color: #fffdf5; }
+    #hook-claim #hook-build { color: #e45258; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hook-flood" class="clip" data-start="2.1" data-duration="0.71" data-track-index="1" data-layout-allow-occlusion data-layout-ignore>
+      <div id="hook-fill"></div>
+    </div>
+    <div id="hook-claim" class="clip" data-start="0" data-duration="2.8125" data-track-index="2">
+      <div class="stack">
+        <div class="mask"><div id="hook-l1" class="line">YOU</div></div>
+        <div class="mask"><div id="hook-l2" class="line">THINK IT.</div></div>
+        <div class="mask"><div id="hook-l3" class="line">WE</div></div>
+        <div class="mask"><div id="hook-l4" class="line"><span id="hook-build">BUILD</span> IT.</div></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(["#hook-l3", "#hook-l4"], { yPercent: 112 }, { yPercent: 0, duration: 0.5, ease: "expo.out", stagger: 0.12 }, 0.7);
+      // the word BUILD opens into the next world
+      tl.fromTo("#hook-fill", { clipPath: "inset(1070px 440px 600px 60px)" }, { clipPath: "inset(0px 0px 0px 0px)", duration: 0.5, ease: "power3.inOut" }, 2.1);
+      tl.fromTo("#hook-build", { color: "#e45258" }, { color: "#2d2627", duration: 0.15, ease: "none", immediateRender: false }, 2.1);
+      tl.fromTo(["#hook-l1", "#hook-l2", "#hook-l3", "#hook-l4"], { yPercent: 0 }, { yPercent: -112, duration: 0.26, ease: "power3.in", stagger: 0.03, immediateRender: false }, 2.4);
+      window.__timelines["hook"] = tl;
+    })();
+  </script>
+</template>

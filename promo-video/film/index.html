@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #2d2627; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #2d2627; }
+    </style>
+  </head>
+  <body>
+    <!-- Zencode promo, 9:16. One scene per file in compositions/. -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="37.5" data-width="1080" data-height="1920">
+      <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0" data-duration="2.8125" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="web" data-composition-id="web" data-composition-src="compositions/web.html" data-start="2.8125" data-duration="7.5" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="soft" data-composition-id="soft" data-composition-src="compositions/soft.html" data-start="10.3125" data-duration="7.5" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="ai" data-composition-id="ai" data-composition-src="compositions/ai.html" data-start="17.8125" data-duration="6.5625" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="logos" data-composition-id="logos" data-composition-src="compositions/logos.html" data-start="24.375" data-duration="2.8125" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="quote" data-composition-id="quote" data-composition-src="compositions/quote.html" data-start="27.1875" data-duration="5.625" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="end" data-composition-id="end" data-composition-src="compositions/end.html" data-start="32.8125" data-duration="4.6875" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <audio id="bgm" src="assets/bgm/track-edit.mp3" data-start="0" data-duration="37.5" data-track-index="5" data-volume="0.75" data-fade-out="1.6"></audio>
+      <audio id="sfx-whoosh1" src="assets/sfx/whoosh.mp3" data-start="2.413" data-duration="0.6" data-track-index="6" data-volume="0.4"></audio>
+      <audio id="sfx-whoosh2" src="assets/sfx/whoosh.mp3" data-start="9.912" data-duration="0.6" data-track-index="6" data-volume="0.4"></audio>
+      <audio id="sfx-whoosh3" src="assets/sfx/whoosh.mp3" data-start="17.413" data-duration="0.6" data-track-index="6" data-volume="0.4"></audio>
+      <audio id="sfx-whoosh4" src="assets/sfx/whoosh.mp3" data-start="23.975" data-duration="0.6" data-track-index="6" data-volume="0.4"></audio>
+      <audio id="sfx-whoosh5" src="assets/sfx/whoosh.mp3" data-start="26.788" data-duration="0.6" data-track-index="6" data-volume="0.4"></audio>
+      <audio id="sfx-whoosh6" src="assets/sfx/whoosh.mp3" data-start="32.413" data-duration="0.6" data-track-index="6" data-volume="0.4"></audio>
+      <audio id="sfx-impact" src="assets/sfx/impact.mp3" data-start="33.263" data-duration="2" data-track-index="7" data-volume="0.5"></audio>
+    </div>
+    <script>
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

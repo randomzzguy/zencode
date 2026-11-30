@@ -1,0 +1,42 @@
+<template>
+  <style>
+    @font-face { font-family: "Barlow Condensed"; font-weight: 800; src: url("assets/fonts/BarlowCondensed-800.woff2") format("woff2"); }
+    @font-face { font-family: "Barlow Condensed"; font-weight: 700; src: url("assets/fonts/BarlowCondensed-700.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; overflow: hidden; background-color: #2d2627; background-image: linear-gradient(rgba(255,253,245,0.05) 2px, transparent 2px), linear-gradient(90deg, rgba(255,253,245,0.05) 2px, transparent 2px); background-size: 108px 108px; }
+    #end-claim, #end-card { position: absolute; inset: 0; }
+    #end-claim .mask { overflow: hidden; padding-top: 14px; position: absolute; left: 60px; }
+    #end-claim .line { font: 800 196px/0.9 "Barlow Condensed", sans-serif; letter-spacing: -0.018em; text-transform: uppercase; white-space: nowrap; color: #fffdf5; }
+    #end-claim #end-build { color: #e45258; }
+    #end-rule { position: absolute; left: 60px; top: 640px; width: 960px; height: 3px; background: rgba(255, 253, 245, 0.28); transform-origin: left center; }
+    #end-logo-wrap { position: absolute; left: 60px; top: 720px; width: 720px; height: 201px; }
+    #end-logo { display: block; width: 720px; height: 201px; }
+    #end-tag { position: absolute; left: 62px; top: 968px; white-space: nowrap; font: 300 44px/1.2 "Outfit", sans-serif; color: #e2b6a1; }
+    #end-cta { position: absolute; left: 60px; top: 1090px; height: 132px; padding: 0 48px; display: flex; align-items: center; gap: 40px; background: #e45258; color: #2d2627;
+      font: 600 64px/1 "Outfit", sans-serif; white-space: nowrap; transform-origin: left center; }
+  </style>
+  <div id="root" data-composition-id="end" data-width="1080" data-height="1920">
+    <div id="end-claim" class="clip" data-start="0" data-duration="4.6875" data-track-index="1">
+      <div class="mask" style="top: 196px"><div id="end-l1" class="line">YOU THINK IT.</div></div>
+      <div class="mask" style="top: 376px"><div id="end-l2" class="line">WE <span id="end-build">BUILD</span> IT.</div></div>
+    </div>
+    <div id="end-card" class="clip" data-start="1.2" data-duration="3.487" data-track-index="2">
+      <div id="end-rule"></div>
+      <div id="end-logo-wrap"><img id="end-logo" src="assets/fullLogoV2.svg" alt="Zencode Software Labs" /></div>
+      <div id="end-tag">From independent brands to industrial operations.</div>
+      <div id="end-cta">zencode.my <span>↗</span></div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#end-l1", { yPercent: 112 }, { yPercent: 0, duration: 0.5, ease: "expo.out" }, 0.05);
+      tl.fromTo("#end-l2", { yPercent: 112 }, { yPercent: 0, duration: 0.5, ease: "expo.out" }, 0.5);
+      // the mark is wiped in under the claim, then the line and the address
+      tl.fromTo("#end-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "expo.out" }, 1.2);
+      tl.fromTo("#end-logo-wrap", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.7, ease: "expo.out" }, 1.4);
+      tl.fromTo("#end-tag", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out" }, 1.9);
+      tl.fromTo("#end-cta", { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "expo.out" }, 2.15);
+      window.__timelines["end"] = tl;
+    })();
+  </script>
+</template>
